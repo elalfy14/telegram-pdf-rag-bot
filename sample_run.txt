@@ -1,0 +1,73 @@
+تشغيل تجريبي حقيقي — 10 ديسمبر 2026
+ملاحظة: مفيش مفتاح Groq هنا، فالإجابة النهائية من سيرفر وهمي (mock) في test_offline.py.
+أول ما تحط مفتاحك في .env، نفس الأوامر هتطلع إجابة الموديل الحقيقية.
+
+==================================================================
+$ python app.py index
+==================================================================
+  ✓ arwiki.pdf — 35 صفحة فيها نص، 127 مقطع
+  ✓ attention.pdf — 15 صفحة فيها نص، 75 مقطع
+
+اتعمل فهرس لـ 202 مقطع في: /downloads/pdf-rag-bot/index/index.json
+
+==================================================================
+$ python app.py ask "What optimizer and learning rate schedule did they use?" --retrieval-only
+==================================================================
+
+أقرب مقاطع:
+  [ 25.45] attention.pdf — صفحة 7
+      rce tokens and 25000 target tokens. 5.2 Hardware and Schedule We trained our models on one machine with 8 NVIDIA P100 GPUs. For our base models using the hyperparameters described throughout the paper ...
+  [ 15.54] attention.pdf — صفحة 7
+      ied the learning rate over the course of training, according to the formula: lrate = d−0.5 model · min(step_num−0.5, step_num · warmup_steps−1.5) (3) This corresponds to increasing the learning rate l ...
+  [  8.41] attention.pdf — صفحة 8
+      .1 · 1021 ConvS2S Ensemble [9] 26.36 41.29 7.7 · 1019 1.2 · 1021 Transformer (base model) 27.3 38.1 3.3 · 1018 Transformer (big) 28.4 41.8 2.3 · 1019 Residual Dropout We apply dropout [33] to the outp ...
+  [  5.61] attention.pdf — صفحة 5
+      ition separately and identically. This consists of two linear transformations with a ReLU activation in between. FFN(x) = max(0, xW1 + b1)W2 + b2 (2) While the linear transformations are the same acro ...
+  [  5.32] attention.pdf — صفحة 5
+      e use learned embeddings to convert the input tokens and output tokens to vectors of dimension dmodel. We also use the usual learned linear transfor- mation and softmax function to convert the decoder ...
+  [  4.99] attention.pdf — صفحة 6
+      tion, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence. To this end, we add "posit ...
+
+==================================================================
+$ python app.py ask "كام عدد سكان القاهرة؟" --retrieval-only
+==================================================================
+
+أقرب مقاطع:
+  [ 13.12] arwiki.pdf — صفحة 16
+      ٫ 90 ٫ 90 ٫ 50 ٫ 10000 ٫ 51 ٫ 32 ٫ 8 ﻣﺘﻮﺳﻂ ﻟﺮﻃﻮﺑﺔا  )%(ﺔﻴﻟﻨﺴﺒا 595453474649586160606161 تﺳﺎﻋﺎ عﺳﻄﻮ ﻟﺸﻤﺲا ﺔﻳﻟﺸﻬﺮا 217232279300310360372341300279240186 [53]Climate Charts for mean, yearly temperatures a ...
+  [ 10.74] arwiki.pdf — صفحة 4
+      . اﻷوﺳﻂ واﻟﺸﺮق اﻟﻌﺮﺑﻲ واﻟﻮﻃﻦ إﻓﺮﻳﻘﻴﺎ ﻓﻲ ﺣﻀﺮي ﺗﺠﻤﻊ أﻛﺒﺮ ﻣﻦ ﺟﺰء إﺣﺼﺎﺋﻴﺎت ﺣﺴﺐ ﻧﺴﻤﺔ ﻣﻠﻴﻮن 21,322,750 ﺳﻜﺎﻧﻬﺎ ﻋﺪد ﻳﺒﻠﻎ ﺣﻴﺚ اﻟﻌﺎﻟﻢ ﻓﻲ اﻟﺴﻜﺎن ﻋﺪد ﺣﻴﺚ ﻣﻦ ﻋﺸﺮة (.ﻧﺴﻤﺔ ﻣﻠﻴﻮن 107) ﻣﻦ أﻛﺜﺮ ﻣﺼﺮ ﺳﻜﺎن ﺗﻌﺪاد إﺟﻤﺎﻟﻲ ﻣﻦ ...
+  [  8.93] arwiki.pdf — صفحة 12
+      ﻮﻟﻴﻮ 26 ﻓﻲ اﻟﺒﻼد ﻣﻐﺎدرة ﻋﻠﻰ وواﻓﻖ اﻟﺤﺮﻛﺔ، ﻟﻤﻄﺎﻟﺐ ﻓﺎروق اﻟﻤﻠﻚ ،( اﻟﺴﻮﻳﺲ ،اﻹﺳﻤﺎﻋﻴﻠﻴﺔ ،ﺑﻮرﺳﻌﻴﺪ )اﻟﻘﻨﺎة ﻣﺤﺎﻓﻈﺎت ﺳﻜﺎن إﺟﻼء ﺗﻢ ﻟﻠﻤﻌﺎرك وﻧﺘﻴﺠﺔ 1967 ﺣﺮب وﻋﻘﺐ اﻷزﻣﺔ اﻧﺪﻻع ﻓﻲ ﺗﺴﺒﺒﺖ ﻛﺒﻴﺮة، ﺑﺄﻋﺪاد ﻛﺎﻧﺖ واﻟﺘﻲ ﻟﻠﻨﺎ ...
+  [  7.75] arwiki.pdf — صفحة 16
+      ﻴﺎً اﻵﻻف إﻟﻴﻬﺎ ﻳﻨﺰح ﻛﻤﺎ ﻣﺘﻌﺪدة، ودوﻟﻴﺔ ﻣﺤﻠﻴﺔ ووﻇﺎﺋﻒ [57]. ﺑﻬﺎ اﻟﻤﺴﺘﺸﻔﻴﺎت وﻛﺒﺮى اﻟﺤﻜﻮﻣﻴﺔ واﻷﺟﻬﺰة اﻻﺳﺘﺜﻤﺎرات ﻟﺘﺮﻛﺰ ﻧﺘﻴﺠﺔ اﻟﻌﻼج أو اﻟﺸﺨﺼﻴﺔ اﻟﻤﺼﺎﻟﺢ إﻧﺠﺎز ﻣﺼﺮ ﻓﻲ اﻟﻤﺤﻜﻴﺔ ﺗﻠﻚ ﻋﻦ ﺗﺨﺘﻠﻒ اﻟﻘﺎﻫﺮة ﻓﻲ اﻟﻤﺤﻜﻴﺔ اﻟﻌ ...
+  [  7.62] arwiki.pdf — صفحة 13
+      ﻣﺮﺳﻲ ﻟﻤﺤﻤﺪ اﻟﻤﻌﺎرﺿﺔ اﻟﻤﻈﺎﻫﺮات ﻳﻨﺎﻳﺮ 25 ﺛﻮرة أﺛﻨﺎء اﻟﺘﺤﺮﻳﺮ ﻣﻴﺪان اﻟﻘﺎﻫﺮة ﺑﻤﺪﻳﻨﺔ اﻟﻨﻴﻞ ﻟﻨﻬﺮ ﻋﺎم ﻣﻨﻈﺮ اﻻﻗﺘﺼﺎدي اﻻﻧﻔﺘﺎح ﻋﺼﺮ وﺑﺪاﻳﺔ أﻛﺘﻮﺑﺮ ﺣﺮب أﻋﻘﺎب وﻓﻲ دﻳﻤﻮﻏﺮاﻓﻴﺎ ﺗﻐﻴﺮ ﻋﻠﻴﻬﺎ وﺗﺮﺗﺐ اﻟﻌﻤﻞ، أو اﻟﺘﻌﻠﻴﻢ ﺑﻐﺮض ا ...
+  [  6.72] arwiki.pdf — صفحة 17
+      ﻞ ﻣﻦ اﻟﻤﺴﻠﻤﻴﻦ ﻣﻦ اﻟﻤﺪﻳﻨﺔ ﺳﻜﺎن وﻏﺎﻟﺒﻴﺔ ،واﻹﺳﻼم واﻟﻤﺴﻴﺤﻴﺔ اﻟﻌﺎﻣﻠﺔ اﻟﺪﻳﻨﻴﺔ اﻟﻤﺆﺳﺴﺎت أﻫﻢ. اﻟﻴﻬﻮد ﺑﺠﺎﻧﺐ ﻣﺴﻴﺤﻴﺔ ﻃﻮاﺋﻒ ﻣﻦ اﻷﺧﺮى واﻷﻗﻠﻴﺎت ،اﻷرﺛﻮذﻛﺲ اﻟﻤﺴﻴﺤﻴﻴﻦ اﻟﻜﻨﻴﺴﺔ ﺗﺤﺘﻞ ﻛﺬﻟﻚ اﻟﻌﺎﻟﻢ، ﻓﻲ اﻟﺴﻨﻲ اﻹﺳﻼم أﻋﻤﺪة أﻫﻢ ...
+
+==================================================================
+$ python app.py ask "zzzqqq xylophone quokka" --retrieval-only
+==================================================================
+
+أقرب مقاطع:
+
+==================================================================
+$ python app.py ask "كام عدد سكان القاهرة؟"   (من غير مفتاح — رسالة الخطأ)
+==================================================================
+
+مشكلة في Groq: مفيش GROQ_API_KEY. اعمل ملف .env فيه GROQ_API_KEY=gsk_... أو حط المتغير في البيئة.
+
+==================================================================
+$ python test_offline.py pdfs/attention.pdf
+==================================================================
+PASS  قراءة الـ PDF  (75 مقطع)
+PASS  حفظ وتحميل الفهرس
+PASS  الاستدعاء رجّع مقاطع  (3 مقطع)
+PASS  الإجابة فيها مرجع للملف والصفحة  (إجابة تجريبية من أول مقطع [attention.pdf، صفحة 7])
+PASS  الإجابة اتقالت إنها موجودة
+PASS  الطلب اتبعت لموديل Groq حالي  (openai/gpt-oss-120b)
+PASS  المفتاح جاي من البيئة
+PASS  مفيش إجابة = يقول مش عارف  (I don't know - that isn't in the documents I have.)
+
+النتيجة: كله تمام ✅

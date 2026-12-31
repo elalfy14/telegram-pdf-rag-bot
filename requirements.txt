@@ -1,0 +1,4 @@
+pypdf>=5.0
+requests>=2.31
+python-telegram-bot>=21,<23
+pillow>=10.0

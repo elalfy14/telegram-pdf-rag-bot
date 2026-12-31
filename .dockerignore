@@ -1,0 +1,8 @@
+.env
+data/
+index/
+.venv/
+__pycache__/
+*.zip
+pdfs/*.pdf
+.incoming-*
